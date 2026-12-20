@@ -490,6 +490,61 @@ button:disabled {
 
 /* Продукция */
 
+.service-hero,
+.service-hero .hero__content {
+  min-height: 0;
+}
+
+.service-hero .hero__content {
+  align-items: center;
+  padding-block: clamp(42px, 7vw, 88px);
+}
+
+.service-hero h1 {
+  font-size: clamp(34px, 5vw, 60px);
+}
+
+.service-hero .hero-card__hint,
+.service-hero .hero__lead {
+  margin-bottom: 20px;
+}
+
+.service-hero .hero-card .max-contact-block {
+  margin-top: 0;
+}
+
+.service-breadcrumbs {
+  margin-bottom: 22px;
+  color: #bdc5cc;
+  font-size: 15px;
+}
+
+.service-breadcrumbs a,
+.service-related a {
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
+
+.service-details {
+  display: grid;
+  gap: 48px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
+
+.service-details h2 {
+  font-size: clamp(26px, 3.2vw, 38px);
+}
+
+.service-details ul {
+  display: grid;
+  gap: 12px;
+  padding-inline-start: 22px;
+}
+
+.service-related {
+  margin: 28px 0 0;
+}
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
