@@ -1002,6 +1002,7 @@ button:disabled {
 }
 
 .warehouse__info .button {
+  width: 100%;
   gap: 14px;
   padding: 12px 20px;
   text-align: center;
