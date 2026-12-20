@@ -932,6 +932,57 @@ button:disabled {
   margin-top: 8px;
 }
 
+.section.contact-strip {
+  padding: clamp(32px, 5vw, 56px) 0 0;
+}
+
+.contact-strip + .warehouse {
+  padding-top: 24px;
+}
+
+.contact-strip h2 {
+  margin-bottom: 16px;
+  font-size: clamp(30px, 3.2vw, 42px);
+}
+
+.contact-strip__links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.contact-strip__links a {
+  display: grid;
+  gap: 2px;
+  padding: 12px 16px;
+  color: #176485;
+  background: #f0f8fc;
+  border: 1px solid #d5e6ee;
+  border-radius: 12px;
+}
+
+.contact-strip__links a:hover,
+.contact-strip__links a:focus-visible {
+  border-color: var(--accent-dark);
+}
+
+.contact-strip__links span {
+  color: #425f70;
+  font-size: 0.875rem;
+}
+
+.contact-strip__links strong {
+  overflow-wrap: anywhere;
+  font-size: 1.075rem;
+}
+
+@media (max-width: 640px) {
+  .contact-strip__links {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+
 /* Склад и офис */
 
 .warehouse__panel {
