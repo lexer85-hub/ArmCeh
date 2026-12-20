@@ -669,6 +669,10 @@ button:disabled {
   text-align: right;
 }
 
+.catalog-card__amount {
+  white-space: nowrap;
+}
+
 .catalog-card__actions {
   display: flex;
   flex-wrap: wrap;
@@ -705,6 +709,14 @@ button:disabled {
   margin: 16px 0 0;
   color: var(--muted);
   font-size: 0.875rem;
+}
+
+@media (pointer: coarse) {
+  .catalog-card__actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 
 @media (max-width: 1050px) {
