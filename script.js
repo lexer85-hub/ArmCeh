@@ -1,6 +1,7 @@
 // Мобильное меню
 const menuButton = document.querySelector(".menu-button");
 const navigation = document.querySelector(".nav");
+const header = document.querySelector(".header");
 
 function closeMenu() {
   menuButton?.classList.remove("is-open");
@@ -36,8 +37,35 @@ window.matchMedia("(max-width: 970px)").addEventListener("change", (event) => {
   if (!event.matches) closeMenu();
 });
 
-document.querySelector(".header .logo")?.addEventListener("click", closeMenu);
-document.querySelector(".header__contacts")?.addEventListener("click", closeMenu);
+// Затемнение за раскрытым меню принадлежит шапке.
+header?.addEventListener("click", event => {
+  if (event.target === header || event.target.closest(".logo, .header__contacts")) closeMenu();
+});
+header?.addEventListener("focusout", event => {
+  if (event.relatedTarget && !header.contains(event.relatedTarget)) closeMenu();
+});
+
+// На главной подсвечиваем раздел, который виден сразу под шапкой.
+if (navigation && document.querySelector(".supply--home") && "IntersectionObserver" in window) {
+  const sections = [...document.querySelectorAll("main > section")];
+  const links = new Map([...navigation.querySelectorAll("a")].map(link => [link.hash, link]));
+  const groups = { advantages: "about", partners: "about", warehouse: "contacts", requisites: "contacts" };
+  const visible = new Set();
+  let current;
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    const id = sections.find(section => visible.has(section))?.id;
+    const next = links.get("#" + (groups[id] || id));
+    if (current === next) return;
+    current?.removeAttribute("aria-current");
+    next?.setAttribute("aria-current", "location");
+    current = next;
+  }, { rootMargin: "-100px 0px 0px" });
+  sections.forEach(section => observer.observe(section));
+}
 
 function bindCatalogRequest() {
   const draft = document.querySelector("#request-draft");

@@ -9,6 +9,8 @@
   --accent: #49b9ed;
   --accent-dark: #087eaf;
   --white: #ffffff;
+  --frame-bg: #10191f;
+  --frame-line: #2e3a42;
   --max-width: 1200px;
   --radius: 18px;
   --shadow: 0 18px 60px rgba(16, 23, 30, 0.12);
@@ -151,17 +153,25 @@ h3 {
   position: sticky;
   z-index: 100;
   top: 0;
-  color: var(--white);
-  background: rgba(19, 23, 27, 0.94);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(14px);
+  color: #e8eef2;
+  background: var(--frame-bg);
+  border-bottom: 1px solid var(--frame-line);
+}
+
+.header__inner,
+.nav,
+.nav a,
+.header__contacts,
+.header__contacts a {
+  display: flex;
+  align-items: center;
 }
 
 .header__inner {
-  display: flex;
-  align-items: center;
-  min-height: 82px;
-  gap: 28px;
+  justify-content: space-between;
+  min-height: 76px;
+  gap: 20px;
+  white-space: nowrap;
 }
 
 .logo {
@@ -172,106 +182,85 @@ h3 {
 }
 
 .logo__mark {
-  display: block;
   width: auto;
-  height: 58px;
+  height: 50px;
   object-fit: contain;
-  object-position: center;
   flex-shrink: 0;
 }
 
-.logo__text {
-  display: flex;
-  flex-direction: column;
-}
-
-.logo__text strong {
-  font-size: 17px;
-  line-height: 1.1;
-}
-
-.logo__accent {
-  color: #00b9ed;
-}
-
-.logo__text small {
-  margin-top: 4px;
-  color: #9fa7ae;
-  font-size: 11px;
-}
+.logo__text { display: flex; flex-direction: column; }
+.logo__text strong { font-size: 17px; line-height: 1.1; }
+.logo__accent { color: #00b9ed; }
+.logo__text small { margin-top: 4px; }
 
 .nav {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  margin-left: auto;
+  gap: clamp(20px, 2.4vw, 36px);
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .nav a {
-  color: #d8dde1;
-  font-size: 14px;
-  transition: color 0.2s ease;
+  position: relative;
+  min-height: 44px;
 }
 
-.nav a:hover {
-  color: var(--accent);
+.nav a:is(:hover, :focus-visible, [aria-current]) { color: #72d2ff; }
+.nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--accent);
 }
 
 .header__contacts {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  margin-left: 12px;
+  gap: 20px;
+  font-size: 15px;
+  font-weight: 700;
 }
 
-.header__phone {
-  font-weight: 800;
-  white-space: nowrap;
+.header__contacts a {
+  justify-content: center;
+  min-height: 44px;
+  gap: 8px;
 }
 
+.header__phone { color: white; font-size: 16px; }
+.header__phone::before { color: #72d2ff; }
+.header__phone:hover { color: #72d2ff; }
 .text-button {
-  padding: 4px 8px;
-  margin-right: 0;
-  border-radius: 5px;
-  transition: color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
-  color: var(--accent);
-  background: none;
-  border: 0;
-  cursor: pointer;
-  font-size: 12px;
+  padding: 8px 16px;
+  color: #10191f;
+  background: var(--accent);
+  border-radius: 8px;
+  transition: background-color .15s ease;
 }
-
-.text-button:hover {
-  color: #8bd8fa;
-  background-color: rgba(73, 185, 237, 0.12);
+.text-button:hover { background: #72d2ff; }
+.header__contacts a:active { filter: brightness(.9); }
+.header__contacts a::before {
+  content: "";
+  width: 1.2em;
+  height: 1.2em;
+  background: currentColor;
+  -webkit-mask: var(--contact-icon) center / contain no-repeat;
+  mask: var(--contact-icon) center / contain no-repeat;
 }
-
-.text-button:active {
-  transform: translateY(1px) scale(0.97);
-  background-color: rgba(73, 185, 237, 0.24);
+.header__phone::before {
+  --contact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linejoin='round'%3E%3Cpath d='M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2Z'/%3E%3C/svg%3E");
 }
-
-.text-button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .text-button {
-    transition: none;
-  }
+.header__contacts .text-button::before {
+  --contact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 11a9 9 0 0 1-9 9H4l1-5a9 9 0 1 1 16-4ZM8 10h8m-8 4h5'/%3E%3C/svg%3E");
 }
 
 .menu-button {
   display: none;
   min-height: 44px;
   align-items: center;
-  gap: 8px;
-  margin-left: auto;
-  padding: 8px 10px;
-  background: transparent;
-  border: 1px solid #53616b;
-  border-radius: 9px;
+  gap: 9px;
+  padding: 8px 12px;
+  border: 1px solid #416478;
+  border-radius: 8px;
+  background: #192b36;
   color: white;
   cursor: pointer;
   font-size: 14px;
@@ -282,6 +271,7 @@ h3 {
   position: relative;
   width: 16px;
   height: 2px;
+  color: #72d2ff;
   background: currentColor;
 }
 .menu-button span::before, .menu-button span::after {
@@ -292,9 +282,118 @@ h3 {
   transform: translateY(-5px);
 }
 .menu-button span::after { transform: translateY(5px); }
-.menu-button.is-open span { background: transparent; }
+.menu-button.is-open { color: #10191f; background: var(--accent); border-color: var(--accent); }
+.menu-button.is-open span { color: inherit; background: transparent; }
 .menu-button.is-open span::before { transform: rotate(45deg); }
 .menu-button.is-open span::after { transform: rotate(-45deg); }
+
+@media (max-width: 1150px) {
+  .header__inner { gap: 12px; }
+  .header .logo { gap: 8px; }
+  .header .logo__mark { height: 44px; }
+  .header .logo__text strong { font-size: 15px; }
+  .nav { font-size: 14px; gap: 18px; }
+  .header__contacts { font-size: 14px; gap: 14px; }
+  .header__phone { font-size: 15px; }
+  .text-button { padding-inline: 12px; }
+}
+
+@media (min-width: 971px) and (max-width: 1023px) {
+  .header__phone::before { display: none; }
+  .nav { gap: 16px; }
+}
+
+/* На телефонах те же ссылки из шапки закреплены у нижнего края окна. */
+@media (max-width: 970px) {
+  html {
+    --bar-height: calc(64px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: calc(var(--bar-height) + 10px);
+  }
+  body { padding-bottom: var(--bar-height); }
+  .header__inner { min-height: 66px; }
+  .menu-button { display: inline-flex; }
+  .menu-open .header::before {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: calc(100vh - 100% - var(--bar-height));
+    height: calc(100dvh - 100% - var(--bar-height));
+    background: #030e18a3;
+  }
+  .nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: none;
+    max-height: calc(100vh - 100% - var(--bar-height));
+    max-height: calc(100dvh - 100% - var(--bar-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 20px 8px;
+    background: var(--frame-bg);
+    border-bottom: 1px solid var(--frame-line);
+  }
+  .nav.is-open { display: block; }
+  .nav a {
+    justify-content: space-between;
+    min-height: 54px;
+    border-top: 1px solid var(--frame-line);
+    font-size: 16px;
+  }
+  .nav a[aria-current]::after { display: none; }
+  .nav a::before {
+    content: "";
+    order: 1;
+    width: 8px;
+    height: 8px;
+    margin-right: 5px;
+    border: solid #72d2ff;
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
+  }
+
+  .header__contacts {
+    position: fixed;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 9px max(3.6%, env(safe-area-inset-right, 0px))
+      calc(9px + env(safe-area-inset-bottom, 0px)) max(3.6%, env(safe-area-inset-left, 0px));
+    background: var(--frame-bg);
+    box-shadow: 0 -3px 16px #08161e24, inset 0 1px var(--frame-line);
+  }
+  .header__contacts a {
+    min-height: 46px;
+    gap: 6px;
+    padding: 6px 2px;
+    border-radius: 8px;
+    font-size: clamp(12px, 3.8vw, 16px);
+    line-height: 1.25;
+  }
+  .header__phone, .header__phone:hover { color: #10191f; background: var(--accent); }
+  .header__phone::before { color: inherit; }
+  .header__contacts .text-button {
+    color: white;
+    background: #1b2b35;
+    border: 1px solid #579dbc;
+  }
+  .service-actions a[href^="tel:"], .service-actions a[href^="https://max.ru/"] { display: none; }
+}
+
+@media (max-width: 590px) {
+  .nav { padding-inline: 14px; }
+  .header__inner { gap: 8px; }
+  .header .logo__mark { height: 40px; }
+  .header .logo__text strong { font-size: 14px; }
+}
+
+@media (max-width: 359px) {
+  .header__inner { gap: 6px; }
+  .header .logo { gap: 6px; }
+  .header .logo__mark { height: 36px; }
+  .header .logo__text strong { font-size: 12px; }
+  .menu-button { font-size: 13px; padding-inline: 8px; gap: 6px; }
+}
 
 /* Первый экран */
 
@@ -1154,7 +1253,7 @@ button:disabled {
 /* Подвал */
 .footer {
   color: #e8eef2;
-  background: #10191f;
+  background: var(--frame-bg);
   scroll-margin-top: 90px;
   font-size: 15px;
   line-height: 1.4;
@@ -1200,7 +1299,7 @@ button:disabled {
 
 .footer__info,
 .footer__bottom {
-  border-top: 1px solid #2e3a42;
+  border-top: 1px solid var(--frame-line);
 }
 
 .footer__info {
@@ -1309,12 +1408,7 @@ button:disabled {
 /* Адаптивность */
 
 @media (max-width: 1050px) {
-  .header__inner { gap: 12px; }
-  .header__contacts { margin: 0; }
-  .nav { gap: 16px; }
   .logo__text small { display: none; }
-  .logo__text strong { font-size: 14px; }
-  .header__phone { font-size: 14px; }
 
   .about {
     gap: 45px;
@@ -1361,27 +1455,6 @@ button:disabled {
 @media (max-width: 590px) {
   .container {
     width: min(calc(100% - 28px), var(--max-width));
-  }
-
-  .header__inner {
-    min-height: 72px;
-    gap: 12px;
-  }
-
-  .logo {
-    gap: 8px;
-  }
-
-  .logo__text strong {
-    font-size: 13px;
-  }
-
-  .logo__text small {
-    display: none;
-  }
-
-  .logo__mark {
-    height: 42px;
   }
 
   .hero__content {
@@ -1543,96 +1616,6 @@ button:disabled {
   .cookie-banner__actions .button { padding-inline: 5px; font-size: 13px; }
 }
 
-/* На телефонах те же ссылки из шапки закреплены у нижнего края окна. */
-@media (max-width: 970px) {
-  html {
-    --bar-height: calc(64px + env(safe-area-inset-bottom, 0px));
-    scroll-padding-bottom: calc(var(--bar-height) + 10px);
-  }
-  body { padding-bottom: var(--bar-height); }
-  .header {
-    /* Фильтр у родителя привязывает position: fixed к шапке. */
-    backdrop-filter: none;
-    background: var(--surface-dark);
-  }
-  .menu-button { display: inline-flex; }
-  .nav {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
-    display: none;
-    max-height: calc(100vh - 100% - var(--bar-height));
-    max-height: calc(100dvh - 100% - var(--bar-height));
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: 6px 20px 14px;
-    background: var(--surface-dark);
-    border-bottom: 1px solid #31373c;
-  }
-  .nav.is-open { display: block; }
-  .nav a {
-    display: block;
-    padding: 12px 0;
-    border-top: 1px solid #292f34;
-    font-size: 16px;
-  }
-
-  .header__contacts {
-    position: fixed;
-    inset: auto 0 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    padding: 9px max(3.6%, env(safe-area-inset-right, 0px))
-      calc(9px + env(safe-area-inset-bottom, 0px)) max(3.6%, env(safe-area-inset-left, 0px));
-    background: var(--surface-dark);
-    box-shadow: 0 -3px 16px #08161e24;
-  }
-  .header__contacts a {
-    min-height: 46px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 6px 2px;
-    border-radius: 8px;
-    font-size: clamp(12px, 3.8vw, 16px);
-    font-weight: 700;
-    line-height: 1.25;
-  }
-  .header__phone { color: #10191f; background: var(--accent); }
-  .header__contacts .text-button {
-    color: white;
-    background: #1b2b35;
-    border: 1px solid #579dbc;
-  }
-  .header__contacts a:active { filter: brightness(.9); }
-  .header__contacts a::before {
-    content: "";
-    width: 1.2em;
-    height: 1.2em;
-    background: currentColor;
-    -webkit-mask: var(--contact-icon) center / contain no-repeat;
-    mask: var(--contact-icon) center / contain no-repeat;
-  }
-  .header__phone::before {
-    --contact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linejoin='round'%3E%3Cpath d='M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2Z'/%3E%3C/svg%3E");
-  }
-  .header__contacts .text-button::before {
-    --contact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 11a9 9 0 0 1-9 9H4l1-5a9 9 0 1 1 16-4ZM8 10h8m-8 4h5'/%3E%3C/svg%3E");
-  }
-  .service-actions a[href^="tel:"], .service-actions a[href^="https://max.ru/"] { display: none; }
-}
-
-@media (max-width: 359px) {
-  .header__inner { gap: 6px; }
-  .header .logo { gap: 6px; }
-  .header .logo__mark { height: 36px; }
-  .header .logo__text strong { font-size: 12px; }
-  .menu-button { font-size: 13px; padding-inline: 8px; gap: 6px; }
-}
-
 /* Итоговая проверка адаптивности и доступности */
 a:focus-visible,
 button:focus-visible {
@@ -1746,6 +1729,9 @@ button:focus-visible {
 }
 .supply--home h1 span { display: block; }
 .supply--home .supply__lead { max-width: 26em; text-wrap: balance; margin-bottom: 30px; }
+@media (min-width: 370px) {
+  .supply--home .supply__lead span { display: block; }
+}
 
 .catalog-jump:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .catalog-jump a, .catalog-jump button, .catalog-specs summary {
