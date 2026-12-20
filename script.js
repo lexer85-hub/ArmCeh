@@ -191,6 +191,11 @@ document.addEventListener("click", (event) => {
 });
 
 ;(() => {
+  function lockMap(map, button) {
+    map.inert = true;
+    button.hidden = false;
+  }
+
   function protectMap(container, map) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -209,12 +214,52 @@ document.addEventListener("click", (event) => {
     });
     function lockOutside(event) {
       if (button.hidden && !container.contains(event.target)) {
-        map.inert = true;
-        button.hidden = false;
+        lockMap(map, button);
       }
     }
     document.addEventListener('pointerdown', lockOutside);
     document.addEventListener('focusin', lockOutside);
+  }
+
+  const mapRegion = document.querySelector('#warehouse-map');
+  if (mapRegion) {
+    const map = mapRegion.querySelector('iframe');
+    const route = document.querySelector('#warehouse-route');
+    const destinations = [...document.querySelectorAll('.warehouse__destination')];
+    const office = document.querySelector('#office');
+
+    function selectDestination(destination) {
+      const { mapSrc, mapTitle, point } = destination.dataset;
+      if (map.dataset.mapSrc === mapSrc) return;
+
+      destinations.forEach(place => {
+        place.setAttribute('aria-pressed', String(place === destination));
+      });
+      map.title = mapTitle;
+      map.dataset.mapSrc = mapSrc;
+      mapRegion.setAttribute('aria-label', mapTitle);
+      route.href = 'https://yandex.ru/maps/?' + new URLSearchParams({rtext: '~' + point, rtt: 'auto'});
+      route.setAttribute('aria-label', 'Построить маршрут — ' + mapTitle);
+
+      const activate = mapRegion.querySelector('.map-activate');
+      if (activate) {
+        activate.setAttribute('aria-label', activate.textContent + ' — ' + mapTitle);
+        lockMap(map, activate);
+        map.src = mapSrc;
+      }
+    }
+
+    destinations.forEach(place => {
+      place.addEventListener('click', () => selectDestination(place));
+    });
+    document.querySelectorAll('a[href="#office"]').forEach(link => {
+      link.addEventListener('click', () => selectDestination(office));
+    });
+    window.addEventListener('hashchange', () => {
+      if (location.hash === '#office') selectDestination(office);
+      if (location.hash === '#warehouse') selectDestination(destinations[0]);
+    });
+    selectDestination(location.hash === '#office' ? office : destinations[0]);
   }
 
   const nearby = new IntersectionObserver(entries => {

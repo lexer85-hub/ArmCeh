@@ -33,7 +33,7 @@
   <link rel="icon" type="image/svg+xml" href="images/brand-icon.svg?v=1">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=brand-20261025">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=brand-20261025">
-  <link rel="stylesheet" href="style.css?v=catalog-request-1">
+  <link rel="stylesheet" href="style.css?v=office-map-1">
 
   <script type="application/ld+json">
   {
@@ -84,7 +84,7 @@
   }
   </script>
 
-  <script src="script.js?v=catalog-request-1" defer></script>
+  <script src="script.js?v=office-map-1" defer></script>
 </head>
 
 <body id="top">
@@ -794,15 +794,33 @@
       <div class="container">
         <div class="warehouse__panel">
           <div class="warehouse__info">
-            <p class="eyebrow">Как добраться</p>
-            <h2 id="warehouse-title">Наш склад</h2>
+            <h2 id="warehouse-title">Как добраться</h2>
             <p class="warehouse__city">Санкт-Петербург</p>
-            <p class="warehouse__address">ул. Политехническая, 1Н</p>
-            <p class="warehouse__approach">Въезд со стороны проспекта Маршала Блюхера.</p>
-            <a class="button button--primary" href="https://yandex.ru/maps/?rtext=~59.989823%2C30.359724&amp;rtt=auto" target="_blank" rel="noopener noreferrer">Построить маршрут <span aria-hidden="true">↗</span></a>
+            <div class="warehouse__destinations" role="group" aria-label="Выберите адрес на карте">
+              <button class="warehouse__destination" type="button" aria-pressed="true" aria-controls="warehouse-map"
+                data-point="59.989823,30.359724"
+                data-map-title="Склад Арматурного цеха — Политехническая, 1Н"
+                data-map-src="https://yandex.ru/map-widget/v1/?um=constructor%3A28cea4b75128a34883d9bbeed7c67d611ad1aa9545ef1cfd9d9781cf77dbf72e&amp;source=constructor&amp;lang=ru_RU&amp;scroll=true">
+                <strong>Склад</strong>
+                <span>ул. Политехническая, 1Н</span>
+                <small>Въезд со стороны проспекта Маршала Блюхера</small>
+              </button>
+              <button class="warehouse__destination" id="office" type="button" aria-pressed="false" aria-controls="warehouse-map"
+                data-point="59.974959,30.409544"
+                data-map-title="Офис Арматурного цеха — Ключевая, 30, БЦ «Офис»"
+                data-map-src="https://yandex.ru/map-widget/v1/?ll=30.409544%2C59.974959&amp;pt=30.409544%2C59.974959%2Cpm2blm&amp;z=16&amp;lang=ru_RU">
+                <strong>Офис</strong>
+                <span>ул. Ключевая, 30, лит. А, БЦ «Офис»</span>
+                <small>Офис 409, 4-й этаж</small>
+              </button>
+            </div>
+            <a class="button button--primary" id="warehouse-route" href="https://yandex.ru/maps/?rtext=~59.989823%2C30.359724&amp;rtt=auto" target="_blank" rel="noopener noreferrer">Построить маршрут <span aria-hidden="true">↗</span></a>
+            <noscript>
+              <a class="button button--primary" href="https://yandex.ru/maps/?rtext=~59.974959%2C30.409544&amp;rtt=auto">Маршрут до офиса</a>
+            </noscript>
           </div>
-          <div class="warehouse__map" id="warehouse-map" role="region" aria-label="Схема проезда к складу со стороны проспекта Маршала Блюхера">
-            <iframe title="Склад Арматурного цеха — Политехническая, 1Н" data-map-src="https://yandex.ru/map-widget/v1/?um=constructor%3A28cea4b75128a34883d9bbeed7c67d611ad1aa9545ef1cfd9d9781cf77dbf72e&amp;source=constructor&amp;lang=ru_RU&amp;scroll=true" allowfullscreen></iframe>
+          <div class="warehouse__map" id="warehouse-map" role="region" aria-label="Карта проезда">
+            <iframe title="Склад Арматурного цеха — Политехническая, 1Н" allowfullscreen></iframe>
           </div>
         </div>
       </div>
@@ -930,9 +948,9 @@
           info@armceh.ru
         </a>
 
-        <p>
-          Санкт-Петербург, ул. Ключевая, д. 30
-        </p>
+        <a href="#office">
+          Санкт-Петербург, ул. Ключевая, 30, лит. А, БЦ «Офис», офис 409, 4-й этаж
+        </a>
 
         <p>
           Пн–Пт: 09:00–18:00

@@ -932,9 +932,7 @@ button:disabled {
   margin-top: 8px;
 }
 
-/* Карта склада */
-
-
+/* Склад и офис */
 
 .warehouse__panel {
   display: grid;
@@ -954,26 +952,53 @@ button:disabled {
   color: var(--white);
 }
 
-.warehouse__info .eyebrow {
-  color: var(--accent);
-}
-
 .warehouse__info h2 {
-  margin-bottom: 28px;
+  margin-bottom: 8px;
   font-size: clamp(32px, 3vw, 42px);
 }
 
 .warehouse__city {
-  margin-bottom: 6px;
+  margin-bottom: 18px;
   color: #bdc5cc;
   font-size: 14px;
 }
 
-.warehouse__address {
-  margin-bottom: 28px;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.4;
+.warehouse__destinations {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.warehouse__destination {
+  display: grid;
+  gap: 3px;
+  padding: 12px 14px;
+  color: var(--white);
+  text-align: left;
+  background: var(--surface-dark-2);
+  border: 1px solid #53616c;
+  border-radius: 10px;
+  cursor: pointer;
+  scroll-margin-top: 90px;
+}
+
+.warehouse__destination strong {
+  font-size: 18px;
+}
+
+.warehouse__destination small {
+  color: #bdc5cc;
+  font-size: 14px;
+}
+
+.warehouse__destination:hover {
+  border-color: var(--accent);
+}
+
+.warehouse__destination[aria-pressed="true"] {
+  background: #143747;
+  border-color: var(--accent);
 }
 
 .warehouse__info .button {
@@ -1004,14 +1029,9 @@ button:disabled {
     padding: 28px;
   }
 
-  .warehouse__info h2 {
-    margin-bottom: 18px;
+  .warehouse__map {
+    height: clamp(340px, 100vw, 440px);
   }
-
-  .warehouse__address {
-    margin-bottom: 20px;
-  }
-
 }
 
 /* Реквизиты организации */
@@ -1584,13 +1604,6 @@ button:focus-visible {
   .product-card:hover {
     transform: none;
   }
-}
-
-.warehouse__approach {
-  margin: 0 0 24px;
-  color: #bdc5cc;
-  font-size: 15px;
-  line-height: 1.5;
 }
 
 .map-gate { position: relative; isolation: isolate; }
