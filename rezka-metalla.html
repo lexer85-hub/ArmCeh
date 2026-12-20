@@ -21,7 +21,7 @@
   <link rel="icon" type="image/svg+xml" href="images/brand-icon.svg?v=1">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=brand-20261025">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=brand-20261025">
-  <link rel="stylesheet" href="style.css?v=mobile-1">
+  <link rel="stylesheet" href="style.css?v=layout-2">
   <link rel="stylesheet" href="services.css?v=seo-1">
   <link rel="stylesheet" href="catalog-pages.css?v=seo-1">
   <script type="application/ld+json">
@@ -79,9 +79,9 @@
   ]
 }
   </script>
-  <script src="script.js?v=mobile-1" defer></script>
+  <script src="script.js?v=layout-2" defer></script>
 </head>
-<body>
+<body id="top">
   <header class="header">
     <div class="container header__inner">
       <a class="logo" href="./" aria-label="Арматурный цех — на главную">
@@ -179,27 +179,61 @@
   </main>
 
   <footer class="footer">
-    <div class="container footer__grid">
-      <div>
-        <p class="footer__note">Производство, обработка и поставка арматуры для строительных объектов.</p>
+    <div class="container">
+      <div class="footer__top">
+        <a class="logo logo--footer" href="./" aria-label="Арматурный цех — на главную">
+          <img class="logo__mark" src="images/armceh-symbol-web.png?v=1" width="384" height="231" alt="">
+          <span class="logo__text">
+            <strong>АРМАТУРНЫЙ <span class="logo__accent">ЦЕХ</span></strong>
+            <small>Санкт-Петербург</small>
+          </span>
+        </a>
+        <nav class="footer__nav" aria-label="Разделы в подвале">
+          <a href="./#products">Каталог и цены</a>
+          <a href="./#services">Услуги</a>
+          <a href="./#about">О компании</a>
+          <a class="footer__pdf" href="downloads/armceh-requisites.pdf?v=2" download>
+            Реквизиты <span>PDF</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+          </a>
+        </nav>
+        <a class="button button--primary footer__quote" href="./?item=catalog-steel-cutting#request">
+          Получить расчёт
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
       </div>
-      <div>
-        <h3>Услуги</h3>
-        <a href="gibka-armatury.html">Гибка арматуры</a>
-        <a href="armaturnye-karkasy.html">Арматурные каркасы</a>
+
+      <div class="footer__info">
+        <div class="footer__sales">
+          <a class="footer__phone" href="tel:+78127407919">+7 (812) 740-79-19</a>
+          <span class="footer__hours">Пн–Пт с 09:00 до 18:00</span>
+          <a class="footer__email" href="mailto:info@armceh.ru">info@armceh.ru</a>
+          <a class="footer__max" href="https://max.ru/u/f9LHodD0cOJjEoNZ1pUEuMqD-iwpJmrhXqTnKLYVDQDaqCZPLzdpz2NbYQE" target="_blank" rel="noopener noreferrer">МАКС <span aria-hidden="true">↗</span></a>
+        </div>
+        <a class="footer__place" href="./#warehouse">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13H3Zm4 0V11h10v10M7 14h10M7 17h10"/></svg>
+          <strong>Склад <span aria-hidden="true">↗</span></strong>
+          <span>ул. Политехническая, 1Н</span>
+          <small>Въезд с проспекта Маршала&nbsp;Блюхера</small>
+        </a>
+        <a class="footer__place" href="./#office">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V3h14v18M9 7h1m4 0h1m-6 4h1m4 0h1M10 21v-6h4v6"/></svg>
+          <strong>Офис <span aria-hidden="true">↗</span></strong>
+          <span>ул. Ключевая, 30, лит. А</span>
+          <small>БЦ «Офис», 4-й этаж, офис&nbsp;409</small>
+        </a>
       </div>
-      <div>
-        <h3>Контакты</h3>
-        <a href="tel:+78127407919">+7 (812) 740-79-19</a>
-        <a href="mailto:info@armceh.ru">info@armceh.ru</a>
-        <p>Пн–Пт: 09:00–18:00</p>
+
+      <div class="footer__bottom">
+        <span>© <span id="current-year">2026</span> ООО «Арматурный цех»</span>
+        <a href="privacy.html">Политика конфиденциальности</a>
+        <button type="button" class="cookie-settings">Настройки cookies</button>
+        <a class="footer__up" href="#top">
+          Наверх
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </a>
       </div>
     </div>
-    <div class="container footer__bottom">
-      <span>© <span id="current-year"></span> ООО «Арматурный цех»</span>
-      <a href="privacy.html">Политика конфиденциальности</a>
-    </div>
-    <div class="container"><button type="button" class="cookie-settings">Настройки cookies</button></div>
   </footer>
 
   <div class="cookie-banner" id="cookie-banner" hidden role="dialog" aria-modal="false"

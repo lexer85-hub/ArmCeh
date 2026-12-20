@@ -180,7 +180,7 @@ function saveConsent(allowed) {
 document.querySelector("#cookie-accept")?.addEventListener("click", () => saveConsent(true));
 document.querySelector("#cookie-reject")?.addEventListener("click", () => saveConsent(false));
 document.querySelectorAll(".cookie-settings").forEach(button => button.addEventListener("click", () => {
-  if (cookieBanner) button.after(cookieBanner);
+  if (cookieBanner) (button.closest(".footer__bottom") || button).after(cookieBanner);
   cookieBanner?.removeAttribute("hidden");
   document.querySelector("#cookie-reject")?.focus();
 }));
@@ -306,8 +306,9 @@ document.addEventListener("click", (event) => {
     destinations.forEach(place => {
       place.addEventListener('click', () => selectDestination(place));
     });
-    document.querySelectorAll('a[href="#office"]').forEach(link => {
-      link.addEventListener('click', () => selectDestination(office));
+    // Уже открытый якорь не вызывает hashchange после ручной смены адреса.
+    document.querySelectorAll('a[href="#office"], a[href="#warehouse"]').forEach(link => {
+      link.addEventListener('click', () => selectDestination(link.hash === '#office' ? office : destinations[0]));
     });
     window.addEventListener('hashchange', () => {
       if (location.hash === '#office') selectDestination(office);
