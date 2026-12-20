@@ -98,11 +98,34 @@ function bindCatalogRequest() {
     email.href = `${emailAddress}?subject=${subject}&body=${body}`;
   }
 
+  // Номер строки в ссылке «Рассчитать» на странице товара начинается с единицы.
+  // В заявку подставляем только подписи из каталога, без текста из URL.
+  const variants = {
+    "catalog-rebar-a500c": ["Ø10 × 11,7 м", "Ø12 × 11,7 м", "Ø16 × 11,7 м"],
+    "catalog-rebar-a240c": ["Ø6 × 6 м", "Ø8 × 6 м", "Ø10 × 6 м"],
+    "catalog-wire-vr1": ["Ø4 × 3 м", "Ø4 × 6 м", "Моток Ø5"],
+    "catalog-tie-wire": ["Моток Ø1,0", "Моток Ø1,2"],
+    "catalog-welded-mesh": [
+      "Ø4 · ячейка 50 × 50 · карта 500 × 2000 мм",
+      "Ø4 · ячейка 50 × 50 · карта 2000 × 3000 мм",
+      "Ø4 · ячейка 100 × 100 · карта 2000 × 3000 мм",
+      "Ø5 · ячейка 50 × 50 · карта 500 × 2000 мм",
+      "Ø5 · ячейка 100 × 100 · карта 2000 × 3000 мм",
+      "Ø5 · ячейка 100 × 100 · карта 2000 × 6000 мм",
+      "Ø6 · ячейка 100 × 100 · карта 2000 × 3000 мм",
+      "Ø6 · ячейка 200 × 200 · карта 2000 × 6000 мм",
+    ],
+    "catalog-bent-rebar": [
+      "Скоба А1 Ø8 мм, позиции 135–280 мм",
+      "Подставка «лягушка» Ø8 мм, 250 × 130 × 250 × 130 × 250 мм",
+    ],
+    "catalog-wire-straightening": Array.from(
+      document.querySelectorAll("#catalog-wire-straightening tbody th"), th => th.textContent.trim()
+    ),
+  };
+
   function select(card, row) {
-    // В заявку попадают только данные существующих карточек, без произвольного текста из URL.
-    const rows = card?.querySelectorAll("tbody tr");
-    const variant = /^[1-9]\d*$/.test(row) ? rows?.[Number(row) - 1] : null;
-    const size = variant?.querySelector(".catalog-card__amount") ? variant.querySelector("th").textContent.trim() : "";
+    const size = card && /^[1-9]\d*$/.test(row) ? variants[card.id]?.[Number(row) - 1] || "" : "";
     const title = card?.querySelector("h3").textContent.trim() || "";
     item.textContent = [title, size].filter(Boolean).join(" · ");
     details.placeholder = card ? "Уточните объём, срок и условия получения заказа." : generalExample;
