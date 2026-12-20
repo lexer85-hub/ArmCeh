@@ -33,7 +33,7 @@
   <link rel="icon" type="image/svg+xml" href="images/brand-icon.svg?v=1">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=brand-20261025">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=brand-20261025">
-  <link rel="stylesheet" href="style.css?v=catalog-2">
+  <link rel="stylesheet" href="style.css?v=catalog-request-1">
 
   <script type="application/ld+json">
   {
@@ -84,7 +84,7 @@
   }
   </script>
 
-  <script src="script.js?v=map-gate-1" defer></script>
+  <script src="script.js?v=catalog-request-1" defer></script>
 </head>
 
 <body id="top">
@@ -767,11 +767,22 @@
 
         <div class="contact-card">
           <h3>Обсудим ваш заказ</h3>
-          <p>Подготовьте список позиций, объём и пожелания по доставке — это поможет быстрее рассчитать стоимость.</p>
+          <p id="request-intro">Подготовьте список позиций, объём и пожелания по доставке — это поможет быстрее рассчитать стоимость.</p>
+          <div class="request-draft" id="request-draft" hidden>
+            <p class="request-draft__item" aria-live="polite">
+              <span>Позиция в заявке</span>
+              <strong id="request-item"></strong>
+            </p>
+            <label for="request-details">Детали заказа</label>
+            <textarea id="request-details" rows="3" placeholder="Количество, размеры, адрес доставки"></textarea>
+            <button type="button" class="button button--secondary" id="request-copy">Скопировать заявку для МАКС</button>
+            <p class="request-draft__status" id="request-copy-status" role="status" hidden></p>
+            <textarea id="request-copy-text" rows="4" aria-label="Текст заявки для копирования" readonly hidden></textarea>
+          </div>
           <div class="max-contact-block">
             <a class="button button--primary button--wide" href="tel:+78127407919"><svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2Z"/></svg><span>Позвонить</span></a>
             <a class="button button--secondary button--wide max-contact" href="https://max.ru/u/f9LHodD0cOJjEoNZ1pUEuMqD-iwpJmrhXqTnKLYVDQDaqCZPLzdpz2NbYQE" target="_blank" rel="noopener noreferrer"><svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a9 9 0 0 1-9 9H4l1-5a9 9 0 1 1 16-4Z"/><path d="M8 10h8m-8 4h5"/></svg><span>Написать в МАКС</span></a>
-            <a class="button button--secondary button--wide" href="mailto:info@armceh.ru?subject=%D0%97%D0%B0%D0%BA%D0%B0%D0%B7%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0"><svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Написать на почту</span></a>
+            <a class="button button--secondary button--wide" id="request-email" href="mailto:info@armceh.ru?subject=%D0%97%D0%B0%D0%BA%D0%B0%D0%B7%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0"><svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Написать на почту</span></a>
           </div>
         </div>
 

@@ -40,6 +40,73 @@ window.matchMedia("(min-width: 821px)").addEventListener("change", (event) => {
 
 document.querySelector(".header .logo")?.addEventListener("click", closeMenu);
 
+function bindCatalogRequest() {
+  const draft = document.querySelector("#request-draft");
+  if (!draft) return;
+
+  const intro = document.querySelector("#request-intro");
+  const item = document.querySelector("#request-item");
+  const details = document.querySelector("#request-details");
+  const email = document.querySelector("#request-email");
+  const copyStatus = document.querySelector("#request-copy-status");
+  const copyText = document.querySelector("#request-copy-text");
+  const emailAddress = email.getAttribute("href").split("?")[0];
+
+  function message() {
+    const position = item.textContent;
+    const notes = details.value.trim();
+    return [
+      "Здравствуйте! Прошу рассчитать стоимость.",
+      "",
+      `Позиция: ${position}`,
+      ...(notes ? [`Детали заказа: ${notes}`] : []),
+    ].join("\n");
+  }
+
+  function updateDraft() {
+    const subject = encodeURIComponent(`Запрос расчёта — ${item.textContent}`);
+    const body = encodeURIComponent(message().replace(/\n/g, "\r\n"));
+    email.href = `${emailAddress}?subject=${subject}&body=${body}`;
+    copyStatus.hidden = true;
+    copyText.hidden = true;
+    copyText.value = "";
+  }
+
+  document.querySelectorAll('.catalog-card .card-link[href="#request"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const title = link.closest(".catalog-card").querySelector("h3").textContent.trim();
+      if (title !== item.textContent) details.value = "";
+      draft.hidden = false;
+      intro.hidden = true;
+      item.textContent = title;
+      updateDraft();
+    });
+  });
+
+  details.addEventListener("input", updateDraft);
+
+  document.querySelector("#request-copy").addEventListener("click", async () => {
+    const text = message();
+    try {
+      await navigator.clipboard.writeText(text);
+      if (text !== message()) return;
+      copyText.hidden = true;
+      copyStatus.textContent = "Заявка скопирована. Вставьте её в чат в МАКС.";
+    } catch {
+      if (text !== message()) return;
+      copyText.value = text;
+      copyText.hidden = false;
+      copyText.focus();
+      copyText.select();
+      copyStatus.textContent = "Скопируйте выделенный текст и вставьте его в чат в МАКС.";
+    }
+    copyStatus.hidden = false;
+  });
+}
+
+bindCatalogRequest();
+
 // Автоматическая установка текущего года в подвале
 const yearElement = document.querySelector("#current-year");
 

@@ -881,6 +881,57 @@ button:disabled {
   border-radius: var(--radius);
 }
 
+.request-draft {
+  margin-bottom: 20px;
+}
+
+.request-draft__item {
+  padding: 12px 14px;
+  background: #eaf5fa;
+  border-left: 3px solid var(--accent-dark);
+  border-radius: 6px;
+}
+
+.request-draft__item span,
+.request-draft__item strong,
+.request-draft label {
+  display: block;
+}
+
+.request-draft__item span,
+.request-draft__status {
+  color: #425f70;
+  font-size: 0.875rem;
+}
+
+.request-draft label {
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.request-draft textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  color: var(--text);
+  border: 1px solid #9fcde1;
+  border-radius: 8px;
+  resize: vertical;
+}
+
+.request-draft textarea:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 2px;
+}
+
+.request-draft__status {
+  margin: 8px 0 0;
+}
+
+#request-copy-text {
+  margin-top: 8px;
+}
+
 /* Карта склада */
 
 
