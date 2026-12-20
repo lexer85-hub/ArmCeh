@@ -6,7 +6,6 @@ function closeMenu() {
   menuButton?.classList.remove("is-open");
   navigation?.classList.remove("is-open");
   menuButton?.setAttribute("aria-expanded", "false");
-  menuButton?.setAttribute("aria-label", "Открыть меню");
   document.body.classList.remove("menu-open");
 }
 
@@ -16,7 +15,6 @@ menuButton?.addEventListener("click", () => {
 
   menuButton.classList.toggle("is-open", isOpen);
   menuButton.setAttribute("aria-expanded", String(isOpen));
-  menuButton.setAttribute("aria-label", isOpen ? "Закрыть меню" : "Открыть меню");
   document.body.classList.toggle("menu-open", isOpen);
 });
 
@@ -34,22 +32,21 @@ document.addEventListener("keydown", (event) => {
 });
 
 // При переходе к настольной навигации возвращаем прокрутку страницы.
-window.matchMedia("(min-width: 821px)").addEventListener("change", (event) => {
-  if (event.matches) closeMenu();
+window.matchMedia("(max-width: 970px)").addEventListener("change", (event) => {
+  if (!event.matches) closeMenu();
 });
 
 document.querySelector(".header .logo")?.addEventListener("click", closeMenu);
+document.querySelector(".header__contacts")?.addEventListener("click", closeMenu);
 
 function bindCatalogRequest() {
   const draft = document.querySelector("#request-draft");
   if (!draft) return;
 
-  const intro = document.querySelector("#request-intro");
   const item = document.querySelector("#request-item");
   const details = document.querySelector("#request-details");
+  const generalExample = details.placeholder;
   const email = document.querySelector("#request-email");
-  const copyStatus = document.querySelector("#request-copy-status");
-  const copyText = document.querySelector("#request-copy-text");
   const emailAddress = email.getAttribute("href").split("?")[0];
   const clear = document.querySelector("#request-clear");
   const cards = new Map(Array.from(document.querySelectorAll(".catalog-card"), card => [card.id, card]));
@@ -71,9 +68,6 @@ function bindCatalogRequest() {
     const subject = encodeURIComponent(item.textContent ? `Запрос расчёта — ${item.textContent}` : "Заказ с сайта");
     const body = encodeURIComponent(message().replace(/\n/g, "\r\n"));
     email.href = `${emailAddress}?subject=${subject}&body=${body}`;
-    copyStatus.hidden = true;
-    copyText.hidden = true;
-    copyText.value = "";
   }
 
   function select(card, row) {
@@ -83,12 +77,12 @@ function bindCatalogRequest() {
     const size = variant?.querySelector(".catalog-card__amount") ? variant.querySelector("th").textContent.trim() : "";
     const title = card?.querySelector("h3").textContent.trim() || "";
     item.textContent = [title, size].filter(Boolean).join(" · ");
+    details.placeholder = card ? "Уточните объём, срок и условия получения заказа." : generalExample;
     draftKey = "armceh:quote:" + (card?.id || "general") + ":" + size;
     let text = drafts.get(draftKey) || "";
     try { text = sessionStorage.getItem(draftKey) || ""; } catch {}
     details.value = text;
     draft.hidden = false;
-    intro.hidden = Boolean(card);
     item.parentElement.hidden = !card;
     updateDraft();
   }
@@ -127,25 +121,6 @@ function bindCatalogRequest() {
     } catch {}
     updateDraft();
   });
-
-  document.querySelector("#request-copy").addEventListener("click", async () => {
-    const text = message();
-    try {
-      await navigator.clipboard.writeText(text);
-      if (text !== message()) return;
-      copyText.hidden = true;
-      copyStatus.textContent = "Заявка скопирована. Вставьте её в чат в МАКС.";
-      reachGoal("request_copy");
-    } catch {
-      if (text !== message()) return;
-      copyText.value = text;
-      copyText.hidden = false;
-      copyText.focus();
-      copyText.select();
-      copyStatus.textContent = "Скопируйте выделенный текст и вставьте его в чат в МАКС.";
-    }
-    copyStatus.hidden = false;
-  });
 }
 
 bindCatalogRequest();
@@ -175,9 +150,19 @@ if (yearElement) {
 
 const COOKIE_KEY = "armceh-analytics-consent-v2";
 const cookieBanner = document.querySelector("#cookie-banner");
-// Уведомление в потоке страницы, чтобы не перекрывать кнопки на первом экране.
+// В одну колонку показываем выбор аналитики после кнопок, перед фотографией.
 const firstSection = document.querySelector("main > section:first-child");
-if (cookieBanner && firstSection) firstSection.insertAdjacentElement("afterend", cookieBanner);
+if (cookieBanner && firstSection) {
+  const serviceMail = firstSection.querySelector(".service-mail");
+  const singleColumn = window.matchMedia("(max-width: 820px)");
+  function placeBanner() {
+    if (cookieBanner.closest("footer")) return;
+    const anchor = serviceMail && singleColumn.matches ? serviceMail : firstSection;
+    anchor.after(cookieBanner);
+  }
+  placeBanner();
+  if (serviceMail) singleColumn.addEventListener("change", placeBanner);
+}
 let analyticsAllowed = false;
 let analyticsStarted = false;
 try { analyticsAllowed = localStorage.getItem(COOKIE_KEY) === "accepted"; } catch {}
@@ -240,7 +225,7 @@ function startAnalytics() {
   });
 }
 
-if (analyticsAllowed) startAnalytics();
+if (cookieBanner && analyticsAllowed) startAnalytics();
 
 document.addEventListener("click", (event) => {
   const link = event.target.closest("a[href]");
