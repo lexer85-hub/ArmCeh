@@ -1,0 +1,7 @@
+# Проектная документация и демонстрационный прайс не входят в сайт.
+exclude:
+  - TZ.md
+  - TZ.pdf
+  - readme.md
+  - downloads/armceh-price.xlsx
+  - .vscode

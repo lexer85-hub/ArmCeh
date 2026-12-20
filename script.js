@@ -51,6 +51,10 @@ function bindCatalogRequest() {
   const copyStatus = document.querySelector("#request-copy-status");
   const copyText = document.querySelector("#request-copy-text");
   const emailAddress = email.getAttribute("href").split("?")[0];
+  const clear = document.querySelector("#request-clear");
+  const cards = new Map(Array.from(document.querySelectorAll(".catalog-card"), card => [card.id, card]));
+  const drafts = new Map();
+  let draftKey;
 
   function message() {
     const position = item.textContent;
@@ -58,13 +62,13 @@ function bindCatalogRequest() {
     return [
       "Здравствуйте! Прошу рассчитать стоимость.",
       "",
-      `Позиция: ${position}`,
+      ...(position ? [`Позиция: ${position}`] : []),
       ...(notes ? [`Детали заказа: ${notes}`] : []),
     ].join("\n");
   }
 
   function updateDraft() {
-    const subject = encodeURIComponent(`Запрос расчёта — ${item.textContent}`);
+    const subject = encodeURIComponent(item.textContent ? `Запрос расчёта — ${item.textContent}` : "Заказ с сайта");
     const body = encodeURIComponent(message().replace(/\n/g, "\r\n"));
     email.href = `${emailAddress}?subject=${subject}&body=${body}`;
     copyStatus.hidden = true;
@@ -72,19 +76,57 @@ function bindCatalogRequest() {
     copyText.value = "";
   }
 
-  document.querySelectorAll('.catalog-card .card-link[href="#request"]').forEach((link) => {
+  function select(card, row) {
+    // В заявку попадают только данные существующих карточек, без произвольного текста из URL.
+    const rows = card?.querySelectorAll("tbody tr");
+    const variant = /^[1-9]\d*$/.test(row) ? rows?.[Number(row) - 1] : null;
+    const size = variant?.querySelector(".catalog-card__amount") ? variant.querySelector("th").textContent.trim() : "";
+    const title = card?.querySelector("h3").textContent.trim() || "";
+    item.textContent = [title, size].filter(Boolean).join(" · ");
+    draftKey = "armceh:quote:" + (card?.id || "general") + ":" + size;
+    let text = drafts.get(draftKey) || "";
+    try { text = sessionStorage.getItem(draftKey) || ""; } catch {}
+    details.value = text;
+    draft.hidden = false;
+    intro.hidden = Boolean(card);
+    item.parentElement.hidden = !card;
+    updateDraft();
+  }
+
+  function clearSelection() {
+    select(null);
+    details.focus({preventScroll: true});
+  }
+  clear.addEventListener("click", clearSelection);
+
+  document.querySelectorAll('a[href="#request"]').forEach((link) => {
     link.addEventListener("click", (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      const title = link.closest(".catalog-card").querySelector("h3").textContent.trim();
-      if (title !== item.textContent) details.value = "";
-      draft.hidden = false;
-      intro.hidden = true;
-      item.textContent = title;
-      updateDraft();
+      const card = link.closest(".catalog-card");
+      select(card);
+      if (card) reachGoal("catalog_quote", {product: card.id});
     });
   });
 
-  details.addEventListener("input", updateDraft);
+  const url = new URL(location.href);
+  if (url.hash === "#request") {
+    const card = cards.get(url.searchParams.get("item"));
+    select(card, url.searchParams.get("row"));
+    if (url.searchParams.has("item") || url.searchParams.has("row")) {
+      url.searchParams.delete("item");
+      url.searchParams.delete("row");
+      history.replaceState(history.state, "", url);
+    }
+  } else select(null);
+
+  details.addEventListener("input", () => {
+    drafts.set(draftKey, details.value);
+    try {
+      if (details.value) sessionStorage.setItem(draftKey, details.value);
+      else sessionStorage.removeItem(draftKey);
+    } catch {}
+    updateDraft();
+  });
 
   document.querySelector("#request-copy").addEventListener("click", async () => {
     const text = message();
@@ -93,6 +135,7 @@ function bindCatalogRequest() {
       if (text !== message()) return;
       copyText.hidden = true;
       copyStatus.textContent = "Заявка скопирована. Вставьте её в чат в МАКС.";
+      reachGoal("request_copy");
     } catch {
       if (text !== message()) return;
       copyText.value = text;
@@ -107,6 +150,22 @@ function bindCatalogRequest() {
 
 bindCatalogRequest();
 
+const meshFilter = document.getElementById("mesh-filter");
+if (meshFilter) {
+  const meshRows = document.querySelectorAll("#catalog-welded-mesh tbody tr");
+  meshFilter.hidden = false;
+  meshFilter.addEventListener("click", event => {
+    const choice = event.target.closest("button[data-size]");
+    if (!choice) return;
+    for (const button of meshFilter.querySelectorAll("button")) {
+      button.setAttribute("aria-pressed", String(button === choice));
+    }
+    for (const row of meshRows) {
+      row.hidden = !row.cells[0].textContent.startsWith(choice.dataset.size);
+    }
+  });
+}
+
 // Автоматическая установка текущего года в подвале
 const yearElement = document.querySelector("#current-year");
 
@@ -116,6 +175,9 @@ if (yearElement) {
 
 const COOKIE_KEY = "armceh-analytics-consent-v2";
 const cookieBanner = document.querySelector("#cookie-banner");
+// Уведомление в потоке страницы, чтобы не перекрывать кнопки на первом экране.
+const firstSection = document.querySelector("main > section:first-child");
+if (cookieBanner && firstSection) firstSection.insertAdjacentElement("afterend", cookieBanner);
 let analyticsAllowed = false;
 let analyticsStarted = false;
 try { analyticsAllowed = localStorage.getItem(COOKIE_KEY) === "accepted"; } catch {}
@@ -133,6 +195,7 @@ function saveConsent(allowed) {
 document.querySelector("#cookie-accept")?.addEventListener("click", () => saveConsent(true));
 document.querySelector("#cookie-reject")?.addEventListener("click", () => saveConsent(false));
 document.querySelectorAll(".cookie-settings").forEach(button => button.addEventListener("click", () => {
+  if (cookieBanner) button.after(cookieBanner);
   cookieBanner?.removeAttribute("hidden");
   document.querySelector("#cookie-reject")?.focus();
 }));
@@ -142,9 +205,9 @@ try {
 
 const YANDEX_METRIKA_ID = "112493161";
 
-function reachGoal(name) {
+function reachGoal(name, params) {
   if (!analyticsAllowed || !YANDEX_METRIKA_ID || typeof ym !== "function") return;
-  ym(Number(YANDEX_METRIKA_ID), "reachGoal", name);
+  ym(Number(YANDEX_METRIKA_ID), "reachGoal", name, params);
 }
 
 function startAnalytics() {
@@ -187,7 +250,13 @@ document.addEventListener("click", (event) => {
   if (href.startsWith("tel:")) reachGoal("tel");
   else if (href.startsWith("mailto:")) reachGoal("mailto");
   else if (href.includes("max.ru")) reachGoal("max");
-  else if (href.includes(".xlsx")) reachGoal("price_xlsx");
+  else if (link.id === "warehouse-route") {
+    const office = document.querySelector("#office")?.getAttribute("aria-pressed") === "true";
+    reachGoal("route_click", {destination: office ? "office" : "warehouse"});
+  } else if (link.hash === "#request" && link.search) {
+    const product = new URL(link.href).searchParams.get("item");
+    if (product?.startsWith("catalog-")) reachGoal("catalog_quote", {product});
+  }
 });
 
 ;(() => {
